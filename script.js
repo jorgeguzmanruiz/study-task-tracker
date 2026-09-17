@@ -1,14 +1,29 @@
 document.getElementById("addButton").addEventListener("click", function(){
-    var nameElement = document.getElementById("nameInput");
-    var subjectElement = document.getElementById("subjectInput");
+    var nameInput = document.getElementById("nameInput");
+    var subjectInput = document.getElementById("subjectInput");
+    const ol = document.getElementById("taskList");
 
-    var nameValue = nameElement.value;
-    var subjectValue = subjectElement.value;
+    var name = nameInput.value;
+    var subject = subjectInput.value;
+
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    const deleteButton = document.createElement("button");
+
+    deleteButton.classList.add("deleteButton");
+
+    span.textContent = "Name: " + name + "\n Subject: " + subject;
+    deleteButton.textContent = "Delete"
     
-    const list = document.getElementById("taskList");
-    const newListItem = document.createElement("li");
+    ol.appendChild(li);
+    li.appendChild(span);
+    li.appendChild(deleteButton);
+});
 
-    newListItem.textContent = "Name: " + nameValue + "\n Subject: " + subjectValue;
-    newListItem.style.whiteSpace = "pre-line"; 
-    list.appendChild(newListItem);
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.deleteButton');
+  
+  if (btn) {
+    btn.parentElement.remove();
+  }
 });
