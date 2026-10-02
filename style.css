@@ -12,3 +12,11 @@ ol li {
   gap: 8px;
   margin-bottom: 10px;
 }
+
+#completeCounter {
+  color: green;
+}
+
+#incompleteCounter {
+  color: orange;
+}
