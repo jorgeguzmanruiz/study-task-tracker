@@ -1,63 +1,105 @@
-const completeCounter = document.querySelector("#completeCounter");
+// Obtain list
+    const taskList = document.getElementById("taskList");
+// Obtain counters
+const completedCounter = document.querySelector("#completeCounter");
 const incompleteCounter = document.querySelector("#incompleteCounter");
 
-document.getElementById("addButton").addEventListener("click", function(){
+// Add a task by clicking the Add task button
+document.getElementById("addButton").addEventListener("click", addTask);
 
-    var nameInput = document.getElementById("nameInput");
-    var subjectInput = document.getElementById("subjectInput");
-    const ol = document.getElementById("taskList");
+function addTask() {
+    // Obtain inputs
+    const nameInput = document.getElementById("nameInput");
+    const subjectInput = document.getElementById("subjectInput");
 
-    var name = nameInput.value;
-    var subject = subjectInput.value;
+    // Obtain input values
+    const taskName = nameInput.value;
+    const taskSubject = subjectInput.value;
 
-    const li = document.createElement("li");
-    const span = document.createElement("span");
-    const statusSpan = document.createElement("span");
-    const completeButton = document.createElement("button");
-    const deleteButton = document.createElement("button");
-
-    span.textContent = "Name: " + name + "\n Subject: " + subject;
-    statusSpan.textContent = "Status: Incomplete"
-    statusSpan.style.color = "orange"
-    deleteButton.textContent = "Delete"
-    completeButton.textContent = "Complete Task"
-
-    incompleteCounter.textContent = count(incompleteCounter, 1);
-
-    completeButton.addEventListener('click', function() {
-        statusSpan.textContent = "Status: Complete";
-        statusSpan.style.color = "green";
-        
-        span.style.textDecoration = "line-through";
-        span.style.color = "gray";
-        completeCounter.textContent = count(completeCounter, 1);
-        incompleteCounter.textContent = count(incompleteCounter, -1);
-        
-        completeButton.remove();
-    });
-
-    deleteButton.addEventListener('click', function() {
-        if (statusSpan.textContent == "Status: Complete"){
-            completeCounter.textContent = count(completeCounter, -1);
-        } else {
-            incompleteCounter.textContent = count(incompleteCounter, -1);
-        }
-        li.remove();
-    });
-
-   
-
-    ol.appendChild(li);
-    li.appendChild(span);
-    li.appendChild(statusSpan);
-    li.appendChild(completeButton);
-    li.appendChild(deleteButton);
-    
-});
-
- function count(counter, change){
-        let num = parseInt(counter.textContent, 10);
-        num += change;
-        return num;
+    // Avoid creating tasks without name or subject
+    if (taskName === "" || taskSubject === "") {
+        return;
     }
+
+    // Create new task
+    const task = createTask(taskName,taskSubject);
+
+    // Add task to the list
+    taskList.appendChild(task);
+
+    // Increase incomplete task counter by 1
+    updateCounter(incompleteCounter, 1);
+}
+
+function createTask(taskName, taskSubject){
+    // Create task element
+    const task = document.createElement("li");
+
+    // Create task child elements
+    const name = document.createElement("span");
+    const subject = document.createElement("span");
+    const status = document.createElement("span");
+    const completeBtn = document.createElement("button");
+    const deleteBtn = document.createElement("button");
+    let isComplete = false;
+
+    // Define content of task child elements
+    name.textContent = "Name: " + taskName;
+    subject.textContent = "Subject: " + taskSubject;
+    status.textContent = "Status: Incomplete";
+    completeBtn.textContent = "Complete Task";
+    deleteBtn.textContent = "Delete";
+
+    // Style task child elements
+    status.style.color = "orange";
+
+    // Add task child elements to the task element
+    task.append(name, subject, status, completeBtn, deleteBtn);
+
+    completeBtn.addEventListener('click', function() {
+        if (isComplete) {
+            return;
+        }
+
+        isComplete = true;
+
+        completeTask(name, subject, status);
+        
+        // Decrease incomplete counter and increase completed counter
+        updateCounter(incompleteCounter, -1);
+        updateCounter(completedCounter, 1);
+        
+        completeBtn.remove();
+    });
+
+    deleteBtn.addEventListener('click', function() {
+        // Decrease the corresponding counter before removing the task
+        if (isComplete){
+            updateCounter(completedCounter, -1);
+        } else {
+            updateCounter(incompleteCounter, -1);
+        }
+        task.remove();
+    });
+
+    return task;
+}
+
+// Set task as completed
+function completeTask(name, subject, status){
+    // Update content of status element
+    status.textContent = "Status: Completed";
+
+    // Update style of task child elements
+    name.style.textDecoration = subject.style.textDecoration = "line-through";
+    name.style.color = subject.style.color = "gray";
+    status.style.color = "green";
+}
+
+// Increase or decrease a counter
+function updateCounter(counter, change){
+    let num = parseInt(counter.textContent, 10);
+    num += change;
+    counter.textContent = num;
+}
 

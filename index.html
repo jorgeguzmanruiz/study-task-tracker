@@ -9,16 +9,28 @@
 </head>
 <body>
     <h1>Study Task Tracker</h1>
-    <span>Name:</span>
-    <input type="text" id="nameInput">
-    <span>Subject:</span>
-    <input type="text" id="subjectInput">
-    <button id="addButton">Add Task</button>
-    <span>Completed Tasks:</span>
-    <span id="completeCounter">0</span>
-    <span>Incomplete Tasks:</span>
-    <span id="incompleteCounter">0</span>
-    <ol id="taskList">    
-    </ol>
+    <section>
+        <h2>Add a Task</h2>
+        <span>Name:</span>
+        <input type="text" id="nameInput">
+        <span>Subject:</span>
+        <input type="text" id="subjectInput">
+        <button id="addButton">Add Task</button>
+
+    </section>
+    <section>
+        <h2>Task Summary</h2>
+        <p>Completed Tasks:
+            <span id="completeCounter">0</span>
+        </p>
+        <p>Incomplete Tasks:
+            <span id="incompleteCounter">0</span>
+        </p>
+        
+    </section>
+    <section>
+        <h2>My Tasks</h2>
+        <ol id="taskList"></ol>
+    </section>
 </body>
 </html>
